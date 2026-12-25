@@ -1,6 +1,6 @@
 # Martlet
 
-Compiler for Martlet, a verification-aware imperative language. [SPECIFICATION.md](SPECIFICATION.md) defines the language.
+Compiler for Martlet, a verification-aware imperative language.
 
 ## Building
 
