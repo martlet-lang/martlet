@@ -10,7 +10,7 @@ let swiftSettings =
 
 let package = Package(
   name: "martlet", platforms: [.macOS("27.0.0")],
-  products: [.executable(name: "martlet", targets: ["compiler"])],
+  products: [.executable(name: "martlet-compiler", targets: ["compiler"])],
   dependencies: [
     .package(url: "https://github.com/apple/swift-argument-parser", from: "1.0.0"),
     .package(url: "https://github.com/apple/swift-system", from: "1.7.0"),

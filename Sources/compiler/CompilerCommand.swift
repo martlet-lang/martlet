@@ -147,7 +147,7 @@ struct CompilerCommand: ParsableCommand {
 
   static var configuration: CommandConfiguration {
     CommandConfiguration(
-      commandName: "martlet",
+      commandName: "martlet-compiler",
       abstract: "Compiler for Martlet, a verification-aware imperative language.", version: "1.0.0",
       helpNames: .long)
   }

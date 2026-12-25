@@ -13,7 +13,7 @@ swift build
 ## Usage
 
 ```sh
-martlet main.martlet --output main.o
+martlet-compiler main.martlet --output main.o
 ```
 
 The extension of each output path selects its format: `ll` for LLVM IR, `s` for assembly or `o` for an object file.
