@@ -2,7 +2,17 @@
 
 Martlet is a verification-aware imperative language. This compiler uses [LLVM](https://llvm.org) to compile it to LLVM IR, assembly or object files.
 
-Version 1.0.0 supports only source files that contain nothing but whitespace and line comments, which start with `//`.
+Version 1.1.0 supports only type declarations with no members, and line comments, which start with `//`:
+
+```
+public external structure Point {}
+
+private enumeration Direction {}
+
+public protocol Shape {}
+```
+
+Every type is either `public` or `private`. Enumerations and structures can also be `external`.
 
 ## Installation
 

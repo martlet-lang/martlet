@@ -1,6 +1,10 @@
 import ArgumentParser
 import LLVM
 import Lexing
+import Parsing
+import SemanticAnalysis
+import Semantics
+import Syntax
 import SystemPackage
 import Tokens
 
@@ -93,9 +97,13 @@ struct CompilerCommand: ParsableCommand {
         throw StringError("Failed to read '\(path)': \(error)")
       }
     }
-    _ = try zip(sourcePaths, contentsOfSourceFiles).map { path, contents in
+    let tokenizedSourceFiles = try zip(sourcePaths, contentsOfSourceFiles).map { path, contents in
       try TokenizedSourceFile(lexing: contents, at: path)
     }
+    let syntacticModules = try tokenizedSourceFiles.map { tokenizedSourceFile in
+      try SyntacticModule(parsing: tokenizedSourceFile)
+    }
+    _ = try SemanticModule(analyzing: syntacticModules)
     let targetMachine = LLVMTargetMachine(target: target, triple: triple)
     let llvmModule = LLVMModule(
       triple: triple, dataLayout: targetMachine.makeDataLayout(), in: LLVMContext())
@@ -148,7 +156,7 @@ struct CompilerCommand: ParsableCommand {
   static var configuration: CommandConfiguration {
     CommandConfiguration(
       commandName: "martlet-compiler",
-      abstract: "Compiler for Martlet, a verification-aware imperative language.", version: "1.0.0",
+      abstract: "Compiler for Martlet, a verification-aware imperative language.", version: "1.1.0",
       helpNames: .long)
   }
 }
