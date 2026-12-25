@@ -100,8 +100,8 @@ struct CompilerCommand: ParsableCommand {
         throw StringError("Failed to read '\(path)': \(error)")
       }
     }
-    for (path, contents) in zip(sourcePaths, contentsOfSourceFiles) {
-      _ = try TokenizedSourceFile(lexing: contents, at: path)
+    _ = try zip(sourcePaths, contentsOfSourceFiles).map { path, contents in
+      try TokenizedSourceFile(lexing: contents, at: path)
     }
     let llvmModule = LLVMModule(triple: triple, dataLayout: dataLayout, in: LLVMContext())
     for path in outputPaths {
