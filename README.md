@@ -14,6 +14,8 @@ public protocol Shape {}
 
 Every type is either `public` or `private`. Enumerations and structures can also be `external`.
 
+Each declaration must start on a new line. Two types in the same file can't share a name, and a public type can't share its name with any type in another file. The standard library declares the public types `Integer`, `Integer32`, `IntegerLiteral` and `UnsignedInteger64`, so source files can't use those names for their own types.
+
 ## Installation
 
 This package links LLVM through [llvm-swift](https://github.com/martlet-lang/llvm-swift), whose README explains how to install it.
