@@ -34,7 +34,6 @@ struct CompilerCommand: ParsableCommand {
     } catch {
       throw StringError("Failed to find a target for '\(triple)': \(error)")
     }
-    let targetMachine = LLVMTargetMachine(target: target, triple: triple)
     let contentsOfSourceFiles = try sourcePaths.map { path in
       precondition(
         path.extension == "martlet",
@@ -97,6 +96,7 @@ struct CompilerCommand: ParsableCommand {
     _ = try zip(sourcePaths, contentsOfSourceFiles).map { path, contents in
       try TokenizedSourceFile(lexing: contents, at: path)
     }
+    let targetMachine = LLVMTargetMachine(target: target, triple: triple)
     let llvmModule = LLVMModule(
       triple: triple, dataLayout: targetMachine.makeDataLayout(), in: LLVMContext())
     for path in outputPaths {
