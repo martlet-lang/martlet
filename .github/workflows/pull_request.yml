@@ -20,7 +20,7 @@ jobs:
       # The package requires Swift 6.4 or later.
       linux_exclude_swift_versions: '[{"swift_version": "6.2"}, {"swift_version": "6.3"}]'
       linux_pre_build_command: |
-        apt-get -q update && apt-get -yq install curl git
+        apt-get -q update && apt-get -yq install curl
         curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key -o /etc/apt/trusted.gpg.d/apt.llvm.org.asc
         echo "deb https://apt.llvm.org/noble/ llvm-toolchain-noble-23 main" > /etc/apt/sources.list.d/llvm.list
         apt-get -q update && apt-get -yq install llvm-23-dev
@@ -32,7 +32,6 @@ jobs:
         Cflags: -I/usr/lib/llvm-23/include
         Libs: -L/usr/lib/llvm-23/lib -lLLVM-23
         EOF
-        git clone https://github.com/martlet-lang/llvm-swift ../llvm-swift
       linux_build_command: swift build --explicit-target-dependency-import-check error
       enable_windows_checks: false
   tests_macos:
@@ -56,7 +55,6 @@ jobs:
           Cflags: -I$(brew --prefix llvm)/include
           Libs: -L$(brew --prefix llvm)/lib -lLLVM-23
           EOF
-          git clone https://github.com/martlet-lang/llvm-swift ../llvm-swift
       - name: Build / Test
         run: xcrun swift build --explicit-target-dependency-import-check error
   soundness:

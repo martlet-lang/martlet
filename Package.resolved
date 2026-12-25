@@ -1,6 +1,15 @@
 {
-  "originHash" : "f73e651208803742dfcc9b3311ce12ab794c4d37d0e703c06a89da218f1402a6",
+  "originHash" : "5da481d17bd47f7fc0a1c037c2270529348f5682996eef750834b891bdd45b81",
   "pins" : [
+    {
+      "identity" : "llvm-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/martlet-lang/llvm-swift",
+      "state" : {
+        "branch" : "main",
+        "revision" : "4fca7473cbf3495bb5392761a1e3b58e99ba16fa"
+      }
+    },
     {
       "identity" : "swift-argument-parser",
       "kind" : "remoteSourceControl",

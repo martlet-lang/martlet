@@ -4,7 +4,7 @@ Compiler for Martlet, a verification-aware imperative language.
 
 ## Building
 
-The compiler links [LLVM](https://llvm.org) through [llvm-swift](https://github.com/martlet-lang/llvm-swift), whose README explains how to install it. The package expects `llvm-swift` to be in the same folder as this one.
+The compiler links [LLVM](https://llvm.org) through [llvm-swift](https://github.com/martlet-lang/llvm-swift), whose README explains how to install it.
 
 ```sh
 swift build
