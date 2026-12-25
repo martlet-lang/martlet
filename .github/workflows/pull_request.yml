@@ -1,0 +1,63 @@
+name: Pull request
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Test
+    # The shared workflow can't check out the private llvm-swift repository.
+    runs-on: ubuntu-latest
+    container:
+      image: swift:6.4-noble
+    steps:
+      - name: Swift version
+        run: swift --version
+      - name: Pre-build
+        run: |
+          apt-get -q update && apt-get -yq install curl openssh-client
+          curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key -o /etc/apt/trusted.gpg.d/apt.llvm.org.asc
+          echo "deb https://apt.llvm.org/noble/ llvm-toolchain-noble-23 main" > /etc/apt/sources.list.d/llvm.list
+          apt-get -q update && apt-get -yq install llvm-23-dev
+          mkdir -p /usr/local/lib/pkgconfig
+          cat > /usr/local/lib/pkgconfig/llvm.pc << EOF
+          Name: llvm
+          Description: LLVM for llvm-swift
+          Version: $(/usr/lib/llvm-23/bin/llvm-config --version)
+          Cflags: -I/usr/lib/llvm-23/include
+          Libs: -L/usr/lib/llvm-23/lib -lLLVM-23
+          EOF
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          path: martlet
+      - name: Checkout llvm-swift
+        uses: actions/checkout@v7
+        with:
+          repository: martlet-lang/llvm-swift
+          ssh-key: ${{ secrets.LLVM_SWIFT_DEPLOY_KEY }}
+          persist-credentials: false
+          path: llvm-swift
+      - name: Build
+        working-directory: martlet
+        run: swift build --explicit-target-dependency-import-check error
+  soundness:
+    name: Soundness
+    uses: swiftlang/github-workflows/.github/workflows/soundness.yml@0.0.19
+    with:
+      api_breakage_check_enabled: false  # There is no release to compare against yet.
+      docs_check_enabled: false
+      unacceptable_language_check_enabled: false
+      license_header_check_enabled: false
+      broken_symlink_check_enabled: false
+      shell_check_enabled: false
+      python_lint_check_enabled: false
