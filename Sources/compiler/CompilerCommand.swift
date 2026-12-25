@@ -36,11 +36,6 @@ struct CompilerCommand: ParsableCommand {
     }
     let targetMachine = LLVMTargetMachine(target: target, triple: triple)
     let dataLayout = targetMachine.makeDataLayout()
-    let pointerSize = dataLayout.pointerSize()
-    guard pointerSize == 8 else {
-      throw StringError(
-        "Expected '\(triple)' to have 64-bit pointers, but it has \(pointerSize * 8)-bit pointers")
-    }
     let contentsOfSourceFiles = try sourcePaths.map { path in
       precondition(
         path.extension == "martlet",
