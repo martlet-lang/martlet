@@ -2,11 +2,7 @@
 
 import PackageDescription
 
-let swiftSettings =
-  [
-    .treatAllWarnings(as: .error), .strictMemorySafety(), .enableUpcomingFeature("ExistentialAny"),
-    .enableUpcomingFeature("MemberImportVisibility"),
-  ] as [SwiftSetting]
+let swiftSettings = [.treatAllWarnings(as: .error), .strictMemorySafety()] as [SwiftSetting]
 
 let package = Package(
   name: "martlet", platforms: [.macOS("27.0.0")],

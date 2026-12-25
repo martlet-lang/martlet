@@ -1,5 +1,5 @@
 {
-  "originHash" : "dfb0413459d40d6557ca597b70dcdefbf80e1b79865386bb5854791ed7a7c958",
+  "originHash" : "a2d1c512b7f92eb82e2ef1225a3413cc1958d341dc955fe3f93a9c2c3445528e",
   "pins" : [
     {
       "identity" : "llvm-swift",
@@ -7,7 +7,7 @@
       "location" : "https://github.com/martlet-lang/llvm-swift",
       "state" : {
         "branch" : "main",
-        "revision" : "4fca7473cbf3495bb5392761a1e3b58e99ba16fa"
+        "revision" : "885ff9845d1bb56a9a2e8ca6eefe18989904dabc"
       }
     },
     {
